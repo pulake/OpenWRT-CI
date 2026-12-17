@@ -140,6 +140,16 @@ UPDATE_VERSION() {
 #UPDATE_VERSION "软件包名" "测试版，true，可选，默认为否"
 #UPDATE_VERSION "sing-box"
 
+# ========== 内置 zmesh-prplmesh（EasyMesh R2：prplmesh + prplmesh-helper） ==========
+# 源码已直接放在本仓库 package/zmesh-prplmesh/ 下，直接从仓库复制进编译树，
+# 不再走外部 feed / git clone（目录层级同样是 package/<分类>/<包>/Makefile）。
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -d "$REPO_ROOT/package/zmesh-prplmesh" ]; then
+	rm -rf ./package/zmesh-prplmesh
+	cp -rf "$REPO_ROOT/package/zmesh-prplmesh" ./package/zmesh-prplmesh
+	echo "zmesh-prplmesh copied to package/zmesh-prplmesh"
+fi
+
 #引入私有扩展脚本
 if [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
 	source "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh"
